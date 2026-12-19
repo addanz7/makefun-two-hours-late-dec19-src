@@ -13,12 +13,19 @@ ENTRY = (
 
 
 def check_entry(text):
-    # One text message: a single line, no line breaks.
+    # Judge criteria: one boss-ready text, under 25 words, funny yet
+    # accountable — apology, immediate action and make-up offer.
+    MAX_WORDS_EXCLUSIVE = 25
+    MIN_WORDS = 10
+    REQUIRED_TOKENS = ("two hours", "apology", "just woke up")
     assert "\n" not in text, "entry must be one text message"
-    # Under 25 words, counting every whitespace-separated token.
     words = text.split()
-    assert len(words) < 25, f"entry is {len(words)} words, must be under 25"
-    assert len(words) >= 10, "entry is too short to say anything"
+    assert len(words) < MAX_WORDS_EXCLUSIVE, (
+        f"entry is {len(words)} words, must be under {MAX_WORDS_EXCLUSIVE}"
+    )
+    assert len(words) >= MIN_WORDS, "entry is too short to say anything"
+    for token in REQUIRED_TOKENS:
+        assert token in text, f"missing required token: {token}"
     # It owns the two hours and the oversleeping, boss-appropriate.
     assert "two hours" in text, "must own the two hours"
     assert "apology" in text, "must apologise"
